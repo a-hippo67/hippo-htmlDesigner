@@ -1,0 +1,12 @@
+# 测试日志 / 截图等临时产物
+temporary/
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统杂物
+Thumbs.db
+desktop.ini
+debug.log
+*.log

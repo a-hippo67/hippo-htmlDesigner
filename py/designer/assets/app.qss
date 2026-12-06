@@ -1,0 +1,393 @@
+/* ==========================================================================
+   app.qss — 浅色主题。只调「颜色 / 边框 / 圆角」这一类，不改布局。
+   对象名与 shell.py / panels/*.py 里 setObjectName 的一一对应。
+   ========================================================================== */
+
+QWidget {
+    color: #202936;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+}
+
+QMainWindow, #mainSplit {
+    background: #f4f6fa;
+}
+
+/* ---------------------------------------------------------------- 菜单栏 */
+QMenuBar {
+    background: #ffffff;
+    border-bottom: 1px solid #dde3ec;
+    padding: 2px 6px;
+}
+QMenuBar::item {
+    padding: 5px 12px;
+    background: transparent;
+    border-radius: 4px;
+}
+QMenuBar::item:selected { background: #e8effc; }
+QMenuBar::item:pressed  { background: #d6e3fb; }
+
+QMenu {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 6px 30px 6px 18px;
+    border-radius: 4px;
+}
+QMenu::item:selected { background: #e8effc; }
+QMenu::item:disabled { color: #a8b0bd; }
+QMenu::separator {
+    height: 1px;
+    background: #e7ebf2;
+    margin: 4px 8px;
+}
+
+/* ---------------------------------------------------------------- 标签栏 */
+QTabBar::tab {
+    background: #e9edf4;
+    color: #455063;
+    border: 1px solid #dbe1ea;
+    border-bottom: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 5px 10px 5px 12px;
+    margin-right: 2px;
+    max-width: 210px;
+}
+QTabBar::tab:selected {
+    background: #ffffff;
+    color: #16202e;
+    font-weight: 600;
+}
+QTabBar::tab:hover:!selected { background: #dfe7f5; }
+QTabBar::close-button {
+    subcontrol-position: right;
+    margin-left: 4px;
+}
+
+#tabPlaceholder { color: #8b94a3; padding-left: 8px; }
+#tabNew {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 14px;
+}
+#tabNew:hover { background: #eef3fc; border-color: #b9cbea; }
+
+/* ---------------------------------------------------------------- 状态栏 */
+QStatusBar {
+    background: #ffffff;
+    border-top: 1px solid #dde3ec;
+}
+QStatusBar::item { border: none; }
+#stName  { color: #16202e; font-weight: 600; padding-left: 8px; }
+#stSel   { color: #2f6fed; }
+#stHist  { color: #7a8496; padding-right: 10px; }
+
+/* ---------------------------------------------------------------- 浮层提示 */
+#toast {
+    background: #26303f;
+    color: #f2f5fa;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+#toast[level="warn"] {
+    background: #7a3c17;
+    color: #ffe6cf;
+}
+
+/* ---------------------------------------------------------------- 右栏 */
+#rightPanel {
+    background: #ffffff;
+    border-left: 1px solid #dde3ec;
+}
+#rpHead {
+    background: #f7f9fc;
+    border-bottom: 1px solid #e3e8f0;
+}
+#rpTitle { font-weight: 700; color: #16202e; font-size: 13px; }
+#rpSave {
+    background: #2f6fed;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 12px;
+}
+#rpSave:hover { background: #2a63d4; }
+#rpSave[dirty="true"] { background: #d97706; }
+#rpClose {
+    background: transparent;
+    border: none;
+    color: #7a8496;
+    font-size: 14px;
+}
+#rpClose:hover { color: #d94141; }
+
+#rpSection {
+    color: #2f6fed;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 0;
+}
+#rpNote { color: #7a8496; font-size: 11px; }
+#rpEmpty { color: #8b94a3; padding: 10px 2px; }
+#rpError { color: #b3261e; background: #fdecea; border-radius: 5px; padding: 8px; }
+#rpCount { color: #7a8496; font-size: 11px; }
+
+#attrTable, #elTree {
+    background: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 5px;
+    gridline-color: #edf0f5;
+}
+#attrTable QHeaderView::section, #elTree QHeaderView::section {
+    background: #f7f9fc;
+    border: none;
+    border-bottom: 1px solid #e3e8f0;
+    padding: 4px 6px;
+    color: #455063;
+}
+#attrList {
+    background: #fbfcfe;
+    border: 1px solid #e3e8f0;
+    border-radius: 5px;
+    padding: 6px;
+}
+
+/* ---------------------------------------------------------------- 代码面板 */
+#codeArea, #cellEdit {
+    background: #fbfcfe;
+    border: 1px solid #dbe1ea;
+    border-radius: 5px;
+    padding: 6px;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 13px;
+    selection-background-color: #bcd4fb;
+}
+#codeArea:focus { border-color: #7ba3ec; }
+
+#manual {
+    background: #f7f9fc;
+    border: 1px solid #dbe1ea;
+    border-radius: 5px;
+}
+#manualFilter, #attrInput, QLineEdit {
+    background: #ffffff;
+    border: 1px solid #dbe1ea;
+    border-radius: 4px;
+    padding: 4px 6px;
+}
+QLineEdit:focus { border-color: #7ba3ec; }
+#manualList, #kwList {
+    background: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 4px;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 12px;
+}
+#manualList::item, #kwList::item { padding: 3px 6px; }
+#manualList::item:selected, #kwList::item:selected {
+    background: #e8effc;
+    color: #16202e;
+}
+#suggest {
+    background: #ffffff;
+    border: 1px solid #b9cbea;
+    border-radius: 5px;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 12px;
+}
+#suggest::item { padding: 3px 6px; }
+#suggest::item:selected { background: #e8effc; color: #16202e; }
+
+#manualToggle {
+    background: #eef3fc;
+    border: 1px solid #cfdcf4;
+    border-radius: 4px;
+    padding: 3px 10px;
+}
+#manualToggle:checked { background: #d6e4fb; border-color: #9dbcf0; }
+#codeLang { color: #2f6fed; font-weight: 700; font-family: Consolas, monospace; }
+#codeStat { color: #8b94a3; font-size: 11px; }
+
+#previewCanvas { border: 1px solid #dbe1ea; border-radius: 5px; }
+#helpDoc {
+    background: #fbfcfe;
+    border: 1px solid #e3e8f0;
+    border-radius: 5px;
+    padding: 8px;
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+QPushButton {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    border-radius: 5px;
+    padding: 5px 12px;
+}
+QPushButton:hover { background: #f0f4fb; border-color: #b9cbea; }
+QPushButton:pressed { background: #e2eaf8; }
+QPushButton:disabled { color: #a8b0bd; background: #f4f6fa; }
+QPushButton#primary {
+    background: #2f6fed;
+    color: #ffffff;
+    border: none;
+}
+QPushButton#primary:hover { background: #2a63d4; }
+QPushButton#danger { color: #b3261e; border-color: #f0c4c0; }
+QPushButton#mini { padding: 3px 8px; font-size: 11px; }
+QPushButton#miniX {
+    background: transparent;
+    border: none;
+    color: #9aa3b2;
+    padding: 0;
+}
+QPushButton#miniX:hover { color: #d94141; }
+QPushButton#segBtn {
+    padding: 4px 12px;
+    border-radius: 4px;
+}
+QPushButton#segBtn:checked {
+    background: #2f6fed;
+    color: #ffffff;
+    border-color: #2f6fed;
+}
+
+QToolButton {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+QToolButton:hover { background: #f0f4fb; border-color: #b9cbea; }
+QToolButton#xlBtn { min-width: 22px; font-weight: 700; }
+QToolButton#xlMenuBtn::menu-indicator { image: none; width: 0; }
+
+QComboBox {
+    background: #ffffff;
+    border: 1px solid #d8dee9;
+    border-radius: 4px;
+    padding: 3px 6px;
+    min-width: 68px;
+}
+
+/* ---------------------------------------------------------------- 细节编辑 */
+#xlGrid {
+    background: #ffffff;
+    border: 1px solid #dbe1ea;
+    border-radius: 5px;
+    gridline-color: #cfd7e3;
+}
+#xlGrid QHeaderView::section {
+    background: #eef1f6;
+    border: none;
+    border-right: 1px solid #dbe1ea;
+    border-bottom: 1px solid #dbe1ea;
+    padding: 3px;
+    color: #455063;
+    font-weight: 600;
+}
+#xlGrid::item { padding: 3px 6px; }
+#xlAddr {
+    background: #eef1f6;
+    border: 1px solid #dbe1ea;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: Consolas, monospace;
+    font-weight: 600;
+    min-width: 54px;
+}
+#xlExpr { font-family: Consolas, monospace; }
+#xlStatus { color: #455063; font-size: 11px; }
+
+/* ---------------------------------------------------------------- 其他 */
+QSplitter::handle { background: #e3e8f0; }
+QSplitter::handle:hover { background: #b9cbea; }
+#manualSplit::handle { background: #e3e8f0; }
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #c6cedb;
+    border-radius: 5px;
+    min-height: 26px;
+}
+QScrollBar::handle:vertical:hover { background: #a8b4c6; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 0;
+}
+QScrollBar::handle:horizontal {
+    background: #c6cedb;
+    border-radius: 5px;
+    min-width: 26px;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+#dlgHint { color: #455063; }
+#pickList {
+    background: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 5px;
+}
+#pickList::item { padding: 4px 8px; }
+#pickList::item:selected { background: #e8effc; color: #16202e; }
+
+/* ---------------------------------------------------------------- SBF 下格区
+   管理条上每个 SBF 一块 [标题][−][✕]；显示位里每个块头也是同一对按钮。
+   带冒号的对象名（sbfTab:<key>）在 QSS 里当状态选择器解析，所以这几颗按钮
+   一律用动态属性选择器（sbfTab / sbfMini / sbfKill）。 */
+QToolButton[sbfTab="true"] {
+    background: #eef2f8;
+    color: #455063;
+    border: 1px solid #dde3ec;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+}
+QToolButton[sbfTab="true"]:hover { background: #e8effc; border-color: #b9cbea; }
+QToolButton[sbfTab="true"]:checked {
+    background: #2f6fed;
+    color: #ffffff;
+    border-color: #2f6fed;
+}
+QToolButton[sbfMini="true"], QToolButton[sbfKill="true"] {
+    background: transparent;
+    border: none;
+    color: #9aa3b2;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+QToolButton[sbfMini="true"]:hover { color: #2f6fed; background: #e8effc; }
+QToolButton[sbfKill="true"]:hover { color: #d94141; background: #fdecea; }
+QToolButton[sbfMini="true"]:disabled { color: #ccd3de; }
+QToolButton[sbfDual="true"] {
+    background: #ffffff;
+    color: #455063;
+    border: 1px solid #dde3ec;
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: 11px;
+}
+QToolButton[sbfDual="true"]:checked {
+    background: #2f6fed;
+    color: #ffffff;
+    border-color: #2f6fed;
+}
+#sbfHead { background: #f7f9fc; border-bottom: 1px solid #e3e8f0; }
+#sbfSlotHead {
+    background: #eef3fb;
+    border-top: 1px solid #dde3ec;
+    border-bottom: 1px solid #dde3ec;
+}
+#sbfSlotTitle { color: #2f6fed; font-weight: 700; font-size: 11px; }

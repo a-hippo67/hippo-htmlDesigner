@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <title>htmlDesigner 样例页</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; color: #333; }
+    h1 { color: #2f6fed; margin: 0 0 12px; }
+    .card { border: 1px solid #d9e2ec; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #eef4ff; }
+    .price { color: #c0392b; font-weight: 700; }
+  </style>
+  <script>console.log("这行脚本在编辑区不会执行，在「预览」里才会跑");</script>
+</head>
+<body>
+  <h1 id="title">htmlDesigner 样例页</h1>
+  <p class="lead" data-role="intro">点一下任意元素选中它，再点一下进入文本编辑；双击表格里的格子可以只对部分文字改字体。</p>
+
+  <div class="card" id="intro-card">
+    <h2>怎么玩</h2>
+    <ul>
+      <li>文件 › 打开，或把 .html 直接拖进窗口</li>
+      <li>常规代码 › 编辑代码：改整份源码，保存后重新渲染</li>
+      <li>编辑 › 细节编辑：表格按 Excel 那套操作（框选、合并、TSV 粘贴）</li>
+      <li>Ctrl+S：真写回磁盘</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>一张表</h2>
+    <table id="price-table"><tbody><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr><tr><td>机械<b>键盘</b></td><td>399</td><td>2</td><td class="price">798</td></tr><tr><td>显示器</td><td>1299</td><td>1</td><td class="price">1299</td></tr><tr><td>鼠标垫</td><td>39</td><td>3</td><td class="price">117</td></tr></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>富文本</h2>
+    <p>这一格里可以<b>只加粗一部分</b>、<i>只把一部分设成斜体</i>，比如<span style="color: #c0392b">这个价格</span>单独变红。</p>
+  </div>
+
+
+</body></html>

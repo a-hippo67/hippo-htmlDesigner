@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>htmlDesigner — HTML 图形化编辑器</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<!-- ===== 页头 ===== -->
+<header id="menubar">
+  <div class="brand" title="htmlDesigner">
+    <span class="brand-mark">&lt;/&gt;</span>
+    <span class="brand-text">html<em>Designer</em></span>
+  </div>
+  <nav id="menus" class="menus"></nav>
+  <div class="menubar-spacer"></div>
+  <div id="status" class="status"></div>
+</header>
+
+<!-- ===== 标签栏 ===== -->
+<div id="tabstrip" class="tabstrip">
+  <div id="tabs" class="tabs"></div>
+  <button id="tabNew" class="tab-new" title="新建文件 (Ctrl+N)">＋</button>
+</div>
+
+<!-- ===== 主体 ===== -->
+<main id="main" class="main">
+  <div id="canvasWrap" class="canvas-wrap">
+    <div id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="welcome-mark">&lt;/&gt;</div>
+        <h1>htmlDesigner</h1>
+        <p class="welcome-sub">对着渲染结果直接改 HTML —— 悬浮看属性，单击选元素，右键改属性／文本。</p>
+        <div class="welcome-actions">
+          <button id="btnOpen" class="btn btn-primary">打开 .html 文件</button>
+          <button id="btnNew" class="btn">新建空白页</button>
+        </div>
+        <ul class="welcome-tips">
+          <li>也可以把 .html 文件直接拖进窗口</li>
+          <li>编辑区<b>不执行</b> js；要看脚本效果用「常规代码 › 预览」</li>
+          <li>Ctrl+O 打开 · Ctrl+N 新建 · Ctrl+Z 撤销 · Ctrl+T 元素树</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="splitter" class="splitter" hidden title="拖动调整右栏宽度（20%~80%）"></div>
+
+  <aside id="rightPanel" class="right-panel" hidden>
+    <div class="rp-head">
+      <span id="rpTitle" class="rp-title">面板</span>
+      <div class="rp-actions">
+        <button id="rpSave" class="rp-btn rp-save" hidden>保存</button>
+        <button id="rpClose" class="rp-btn rp-close" title="关闭右栏">✕</button>
+      </div>
+    </div>
+    <div id="rpBody" class="rp-body"></div>
+    <!-- 下格区（SBF）：右栏共享的那一块 —— 可开任意多个，同时最多显示 2 个 -->
+    <div id="sbfBetween" class="sbf-between" hidden title="拖动调整下格区高度"></div>
+    <div id="sbfZone" class="sbf-zone" hidden>
+      <div id="sbfHead" class="sbf-head">
+        <div class="sbf-hint">侧块功能</div>
+        <div id="sbfChips" class="sbf-chips"></div>
+        <button id="sbfDual" class="sbf-dual" title="两个 SBF 上下各半同时显示（再点恢复只显示一个）">双开</button>
+      </div>
+      <div id="sbfSlots" class="sbf-slots">
+        <div class="sbf-slot" id="sbfSlot0">
+          <div class="sbf-slot-head" hidden>
+            <span class="sbf-slot-title"></span>
+            <button class="sbf-mini" title="最小化：把它移出显示位（SBF 还开着，管理器里点回来）">−</button>
+            <button class="sbf-kill" title="彻底关闭这个 SBF（先落盘）">✕</button>
+          </div>
+          <div class="sbf-slot-body"></div>
+        </div>
+        <div class="sbf-slot" id="sbfSlot1">
+          <div class="sbf-slot-head" hidden>
+            <span class="sbf-slot-title"></span>
+            <button class="sbf-mini" title="最小化：把它移出显示位（SBF 还开着，管理器里点回来）">−</button>
+            <button class="sbf-kill" title="彻底关闭这个 SBF（先落盘）">✕</button>
+          </div>
+          <div class="sbf-slot-body"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===== 浮层 ===== -->
+<div id="hoverTip" class="hover-tip" hidden></div>
+<div id="tabTip" class="tab-tip" hidden></div>
+<div id="toast" class="toast"></div>
+<input id="fileInput" type="file" accept=".html,.htm,text/html" hidden>
+
+<script src="assets/js/util.js"></script>
+<script src="assets/js/attrview.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/history.js"></script>
+<!-- 内容层：数据与逻辑分离，改词条/文案不用碰 js/ -->
+<script src="assets/content/keys.js"></script>
+<script src="assets/content/elements.js"></script>
+<script src="assets/content/kw-html.js"></script>
+<script src="assets/content/kw-css.js"></script>
+<script src="assets/content/kw-js.js"></script>
+<script src="assets/content/keywords.js"></script>
+<script src="assets/content/help.js"></script>
+<!-- 逻辑层 -->
+<script src="assets/js/doc.js"></script>
+<script src="assets/js/sbf.js"></script>
+<script src="assets/js/commands.js"></script>
+<script src="assets/js/panels.js"></script>
+<script src="assets/js/detail.js"></script>
+<script src="assets/js/tabs.js"></script>
+<script src="assets/js/menubar.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/keysettings.js"></script>
+</body>
+</html>
